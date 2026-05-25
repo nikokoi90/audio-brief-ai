@@ -1,0 +1,43 @@
+{
+  "name": "audio-brief-ai",
+  "version": "0.1.0",
+  "description": "AI audio and video transcriber with OpenRouter/OpenAI, summaries, meeting minutes and DOCX export.",
+  "keywords": [
+    "transcription",
+    "audio",
+    "video",
+    "openrouter",
+    "openai",
+    "nextjs",
+    "meeting-minutes",
+    "summarization",
+    "docx"
+  ],
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint",
+    "check": "npm run build",
+    "pm2:start": "pm2 start ecosystem.config.cjs",
+    "deploy:vercel": "npx vercel --prod"
+  },
+  "dependencies": {
+    "@types/node": "^22.15.21",
+    "@types/react": "^19.0.10",
+    "@types/react-dom": "^19.0.4",
+    "docx": "^9.5.1",
+    "ffmpeg-static": "^5.3.0",
+    "lucide-react": "^0.511.0",
+    "next": "^15.3.2",
+    "openai": "^4.103.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "typescript": "^5.8.3"
+  },
+  "devDependencies": {
+    "eslint": "^9.27.0",
+    "eslint-config-next": "^15.3.2"
+  }
+}
