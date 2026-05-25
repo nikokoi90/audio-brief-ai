@@ -42,7 +42,7 @@ export default function LoginPage() {
         </span>
         <div>
           <p className="sectionLabel">Закрытый доступ</p>
-          <h1>Вход в НФ Транскрибатор</h1>
+          <h1>Вход в AudioBrief AI</h1>
           <p className="lede">Доступ выдаёт администратор. Без входа обработка файлов отключена.</p>
         </div>
         <label className="field">

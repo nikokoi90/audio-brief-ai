@@ -19,6 +19,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "next lint",
+    "typecheck": "tsc --noEmit",
     "check": "npm run build",
     "pm2:start": "pm2 start ecosystem.config.cjs",
     "deploy:vercel": "npx vercel --prod"
@@ -39,5 +40,8 @@
   "devDependencies": {
     "eslint": "^9.27.0",
     "eslint-config-next": "^15.3.2"
+  },
+  "overrides": {
+    "postcss": "^8.5.10"
   }
 }

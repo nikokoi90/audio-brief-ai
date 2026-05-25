@@ -317,11 +317,11 @@ export default function Home() {
           <span className="brandIcon">
             <Mic2 size={19} />
           </span>
-          <span>НФ Транскрибатор</span>
+          <span>AudioBrief AI</span>
         </div>
         <div className="topbarStatus">
           <span className="statusDot" />
-          Серверная обработка без VPN для пользователя
+          Серверная обработка аудио и видео
         </div>
         <nav className="topActions" aria-label="Навигация">
           <a className="navLink" href="/admin">
@@ -478,7 +478,7 @@ export default function Home() {
 
           <div className="noteBox">
             <Scissors size={17} />
-            <span>Большие файлы автоматически конвертируются в MP3 16 kHz и режутся на фрагменты до отправки в OpenAI.</span>
+            <span>Большие файлы автоматически конвертируются в MP3 16 kHz и режутся на фрагменты до отправки в выбранный AI-провайдер.</span>
           </div>
 
           {error ? <p className="errorText">{error}</p> : null}

@@ -4,6 +4,7 @@ out
 .env
 .env*.local
 *.log
+tsconfig.tsbuildinfo
 *.tar
 *.tar.gz
 *.zip

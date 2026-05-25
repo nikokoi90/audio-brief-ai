@@ -17,9 +17,30 @@ const USERS_PATH = process.env.USERS_FILE_PATH ?? path.join(DATA_DIR, "users.jso
 const SESSION_COOKIE = "audio_brief_ai_session";
 const SESSION_MAX_AGE_SECONDS = 60 * 60 * 24 * 14;
 const HASH_ITERATIONS = 120000;
+const IS_PRODUCTION = process.env.NODE_ENV === "production";
 
 function getSecret() {
-  return process.env.AUTH_SECRET ?? "dev-only-change-me";
+  const secret = process.env.AUTH_SECRET;
+
+  if (IS_PRODUCTION && !secret) {
+    throw new Error("AUTH_SECRET must be set in production.");
+  }
+
+  return secret ?? "dev-only-change-me";
+}
+
+function getInitialAdminCredentials() {
+  const username = process.env.ADMIN_USERNAME ?? "admin";
+  const password = process.env.ADMIN_PASSWORD;
+
+  if (IS_PRODUCTION && !password) {
+    throw new Error("ADMIN_PASSWORD must be set before the first production start.");
+  }
+
+  return {
+    username,
+    password: password ?? "admin12345"
+  };
 }
 
 function hashPassword(password: string, salt = randomBytes(16).toString("hex")) {
@@ -53,8 +74,7 @@ async function readStore(): Promise<UserStore> {
     const raw = await readFile(USERS_PATH, "utf8");
     return JSON.parse(raw) as UserStore;
   } catch {
-    const adminUsername = process.env.ADMIN_USERNAME ?? "admin";
-    const adminPassword = process.env.ADMIN_PASSWORD ?? "admin12345";
+    const { username: adminUsername, password: adminPassword } = getInitialAdminCredentials();
     const { hash, salt } = hashPassword(adminPassword);
     const store: UserStore = {
       users: [
@@ -107,7 +127,9 @@ export function createSessionCookie(user: PublicUser) {
   ).toString("base64url");
   const token = `${payload}.${sign(payload)}`;
 
-  return `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_MAX_AGE_SECONDS}`;
+  const secure = IS_PRODUCTION ? "; Secure" : "";
+
+  return `${SESSION_COOKIE}=${encodeURIComponent(token)}; Path=/; HttpOnly; SameSite=Lax; Max-Age=${SESSION_MAX_AGE_SECONDS}${secure}`;
 }
 
 export function clearSessionCookie() {
